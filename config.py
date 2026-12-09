@@ -13,27 +13,28 @@ PAYMENT_FEE = 0.03             # payment fee as a share of what the shopper pays
 SITE_PREMIUM_ALERT = 0.15      # alert when the Bliss site is more than 15% above the cheapest channel
 UNDERCUT_ALERT = 0.10          # alert when Bliss's own Amazon price is >10% below a partner channel
 PRICE_MOVE_ALERT = 0.05        # alert when a price moves 5% or more since the last check
-STALE_DAYS = 14                # hand-collected prices older than this get a reminder
 
 SITE = "helloblissbaby.com"
 
-# Channels: free-shipping threshold, whether prices are collected automatically,
-# and whether Bliss itself sets the price there.
+# Channels: free-shipping threshold, whether prices may be collected automatically,
+# whether Bliss itself sets the price there, and how often a person should re-check it.
+# Only the Bliss site is automatic. Every other store's terms forbid automated collection
+# (Amazon, Walmart, Sam's Club, TikTok, Babylist, Delta Children) or the store blocks it (Kohl's),
+# so a person checks those by hand.
 CHANNELS = {
-    "helloblissbaby.com": {"free_ship": 49, "auto": True,  "bliss_sets_price": True},
-    "deltachildren.com":  {"free_ship": None, "auto": True, "bliss_sets_price": False},
-    "Amazon":             {"free_ship": 25, "auto": False, "bliss_sets_price": True},   # Bliss sells on Amazon itself
-    "Walmart.com":        {"free_ship": 35, "auto": False, "bliss_sets_price": False},  # sold and shipped by Walmart
-    "SamsClub.com":       {"free_ship": 50, "auto": False, "bliss_sets_price": False},  # Plus members
-    "Babylist":           {"free_ship": 45, "auto": False, "bliss_sets_price": False},
-    "Kohl's":             {"free_ship": 49, "auto": False, "bliss_sets_price": False},
-    "TikTok Shop":        {"free_ship": None, "auto": False, "bliss_sets_price": True},
+    "helloblissbaby.com": {"free_ship": 49,   "auto": True,  "bliss_sets_price": True,  "check_every_days": 7},
+    "Amazon":             {"free_ship": 25,   "auto": False, "bliss_sets_price": True,  "check_every_days": 7},   # Bliss sells on Amazon itself
+    "Walmart.com":        {"free_ship": 35,   "auto": False, "bliss_sets_price": False, "check_every_days": 7},   # sold and shipped by Walmart
+    "SamsClub.com":       {"free_ship": 50,   "auto": False, "bliss_sets_price": False, "check_every_days": 14},  # Plus members
+    "TikTok Shop":        {"free_ship": None, "auto": False, "bliss_sets_price": True,  "check_every_days": 14},
+    "Babylist":           {"free_ship": 45,   "auto": False, "bliss_sets_price": False, "check_every_days": 30},
+    "Kohl's":             {"free_ship": 49,   "auto": False, "bliss_sets_price": False, "check_every_days": 30},
+    "deltachildren.com":  {"free_ship": None, "auto": False, "bliss_sets_price": False, "check_every_days": 30},
 }
 
-# Automatic sources: public Shopify product data (allowed; no login, no blocking)
+# Automatic source: the Bliss site's own public product data (no login, allowed by its terms)
 AUTO_SOURCES = {
     "helloblissbaby.com": "https://www.helloblissbaby.com/products.json?limit=250",
-    "deltachildren.com": "https://www.deltachildren.com/collections/bliss-baby-baby-care/products.json?limit=250",
 }
 
 SITE_SHIPPING_FEE = 4.99  # what the Bliss site charges under its free-shipping threshold
@@ -72,6 +73,17 @@ TITLE_RULES = [
     ("towel", None), ("lotion", "lotion"), ("shampoo", "wash"), ("wash", "wash"),
     ("oil", "oil"), ("rash", "rash"),
 ]
+
+# Plain product types, used to compare Bliss with competitors' differently named products
+CATEGORY = {
+    "lotion": "Baby lotion", "wash": "Shampoo + body wash", "oil": "Baby oil", "rash": "Diaper rash cream / spray",
+    "spf50_lotion": "SPF 50 mineral lotion", "spf50_stick": "SPF 50 mineral stick", "spf30_lotion": "SPF 30 mineral lotion",
+    "spf30_spray": "SPF 30 mineral spray", "wash_lotion_set": "Wash + lotion set", "lotion_duo": "Lotion duo",
+    "lotion_rash_set": "Lotion + rash cream set", "sunstick_duo": "SPF 50 stick duo", "gift_set": "3-piece gift set",
+    "oil_duo": "Baby oil duo", "wash_duo": "Wash duo", "rash_duo": "Rash cream duo", "rash_trio": "Rash cream 3-pack",
+    "sun_set": "SPF 50 lotion + stick set", "sun_care_bundle": "SPF 50 lotion + 2 sticks", "sun_kit": "3-piece sun kit",
+    "welcome_home": "4-piece set", "spf50_lotion_duo": "SPF 50 lotion duo",
+}
 
 HISTORY_FILE = "data/price_history.csv"
 LAST_RUN_FILE = "data/last_run.json"

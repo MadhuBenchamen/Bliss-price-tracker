@@ -45,7 +45,7 @@ def price_table(lat):
 
 
 def alerts(df, today=None, site_premium=config.SITE_PREMIUM_ALERT, undercut=config.UNDERCUT_ALERT,
-           move=config.PRICE_MOVE_ALERT, stale_days=config.STALE_DAYS, last_run=None):
+           move=config.PRICE_MOVE_ALERT, last_run=None):
     """Return a list of dicts: level ('Act now' / 'Watch' / 'Info'), what, why."""
     today = pd.Timestamp(today or dt.date.today())
     out = []
@@ -103,9 +103,9 @@ def alerts(df, today=None, site_premium=config.SITE_PREMIUM_ALERT, undercut=conf
         cd = df[df["channel"] == c]
         if len(cd):
             age = (today - cd["date"].max()).days
-            if age > stale_days:
-                out.append({"level": "Watch", "what": f"{c} prices are {age} days old",
-                            "why": "Collect them by hand on the 'Enter prices' tab (this store forbids automated collection)."})
+            if age > info["check_every_days"]:
+                out.append({"level": "Watch", "what": f"{c} prices are {age} days old (re-check every {info['check_every_days']} days)",
+                            "why": "Collect them by hand on the 'Enter prices' tab. This store can't be checked automatically."})
 
     # 6. Out of stock on the Bliss site, new or unrecognised products, failed sources
     s = b[(b["channel"] == config.SITE) & (b.get("in_stock", "yes") == "no")]

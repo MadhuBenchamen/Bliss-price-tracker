@@ -1,18 +1,18 @@
 # Bliss Baby Price & Offer Tracker: one-page guide
 
-**What it does.** Every Monday it checks Bliss Baby's prices on its own site and on Delta Children, compares them with the prices collected by hand from Amazon, Walmart, Sam's Club, Babylist, Kohl's and TikTok Shop, and lists what needs attention: where the site is overpriced, where Bliss's own Amazon price undercuts its partners, where the Amazon Buy Box is at risk, and what each site order earns.
+**What it does.** Every Monday it checks Bliss Baby's prices on its own site automatically, compares them with prices collected by hand from Amazon, Walmart, Sam's Club, TikTok Shop, Babylist, Kohl's and Delta Children, and lists what needs attention: where the site is overpriced, where Bliss's own Amazon price undercuts its partners, where the Amazon Buy Box is at risk, and what each site order earns.
 
 **Open it.** Use the dashboard link (bookmark it). Nothing to install. If it says the app is asleep, click the button to wake it (about 30 seconds).
 
-## Your weekly routine (about 10 minutes)
+## Your weekly routine (about 10 minutes; a little longer once a month)
 1. **Monday morning:** the automatic check runs by itself at about 8:15 a.m. New York time. Nothing to do.
-2. **Collect the hand-checked stores.** Amazon, Walmart, Sam's Club, Babylist, Kohl's and TikTok forbid automated collection, so a person checks them. Open each store in a **private window, without logging in**.
+2. **Collect the hand-checked stores.** Every store except the Bliss site forbids automated collection in its terms (Kohl's blocks it instead), so a person checks them. Open each store in a **private window, without logging in**. How often: **Amazon and Walmart weekly** (they move most and matter most), **Sam's Club and TikTok every 2 weeks**, **Babylist, Kohl's and Delta Children monthly**. The dashboard reminds you when one is due.
 3. Go to **Enter prices**, pick the store, change the prices that moved (add rows for new items), set the date, press **Save**.
 4. Read **This week**. Deal with the red "Act now" items first.
 
 ## The tabs
 - **This week:** headline numbers and alerts. 🔴 Act now, 🟠 Watch, 🔵 Info.
-- **Price table:** latest price of every product in every channel. The cheapest is highlighted; "Site vs cheapest" shows how far above it the Bliss site is. Below that: price per ounce against competitors, and each store's free-shipping line.
+- **Price table:** latest price of every product in every channel. The cheapest is highlighted green; "Site vs cheapest" shows how far above it the Bliss site is. Below that: price per ounce against competitors, and each store's free-shipping line.
 - **History:** how one product's price moved in each channel. Hover for details; "Show as a table" lists the numbers.
 - **Profit per order:** pick a product or set, a price, a discount, free shipping or not, a gift. It shows, step by step, what Bliss keeps.
 - **Enter prices:** where the hand-collected prices go.
@@ -22,7 +22,7 @@
 - **Bliss's own Amazon price is below partners:** Bliss sets this price itself; it undercuts the site and retail partners.
 - **Cheaper elsewhere than on Amazon:** Amazon can remove Bliss's Buy Box, which forces the Amazon price down.
 - **Price moved:** a rollback or coupon that may spread to other stores.
-- **Prices are X days old:** hand-collected prices need updating.
+- **Prices are X days old:** that store is due for a hand check.
 - **Unrecognised item / check failed:** a new product, something that shouldn't be live, or a store that couldn't be read.
 
 ## Settings

@@ -82,8 +82,8 @@ with st.sidebar:
 
 st.title("Bliss Baby: price & offer tracker")
 st.caption("Where Bliss Baby is cheapest, where prices clash, and what each site order earns. "
-           "Updated weekly. Amazon, Walmart, Sam's Club, Babylist, Kohl's and TikTok are collected by hand, "
-           "because those stores forbid automated collection.")
+           "The Bliss site is checked automatically every week. Every other store is checked by hand, "
+           "because their terms forbid automated collection (or, for Kohl's, the site blocks it).")
 
 tab_week, tab_table, tab_hist, tab_profit, tab_enter, tab_help = st.tabs(
     ["This week", "Price table", "History", "Profit per order", "Enter prices", "How it works"])
@@ -113,18 +113,21 @@ with tab_week:
 # ---------- Price table ----------
 with tab_table:
     st.subheader("Latest price of each Bliss Baby product, by channel")
-    st.caption("Blank = not sold there or not collected. 'Site vs cheapest' compares the Bliss site with the cheapest other channel.")
+    st.caption("Blank = not sold there or not collected. The cheapest price in each row is highlighted green. 'Site vs cheapest' compares the Bliss site with the cheapest other channel.")
     money = {c: "${:.2f}" for c in pt.columns if c not in ("Cheapest at", "Site vs cheapest")}
     st.dataframe(pt.style.format(money, na_rep="").format({"Site vs cheapest": "{:+.0%}"}, na_rep="")
-                 .highlight_min(axis=1, subset=[c for c in pt.columns if c in config.CHANNELS], color="#d7f5e8"),
+                 .highlight_min(axis=1, subset=[c for c in pt.columns if c in config.CHANNELS], props="background-color: #c9f2df; color: #0b3d2c; font-weight: 600;"),
                  width="stretch")
     st.subheader("Price per ounce vs competitors")
     comp = lat[lat["size_oz"].notna() & lat["price"].notna()].copy()
     comp["Price per oz"] = comp["price"] / comp["size_oz"]
-    keys = st.multiselect("Products", sorted(comp["product_key"].unique()), default=[k for k in ["lotion", "wash", "oil", "rash"] if k in set(comp["product_key"])], format_func=name)
-    show = comp[comp["product_key"].isin(keys)][["product_key", "brand", "channel", "size_oz", "price", "Price per oz", "date"]]
-    show["product_key"] = show["product_key"].map(name)
-    st.dataframe(show.sort_values(["product_key", "Price per oz"]).rename(columns={"product_key": "Product", "brand": "Brand", "channel": "Channel", "size_oz": "Size (oz)", "price": "Price", "date": "Collected"}),
+    cat = lambda k: config.CATEGORY.get(k, name(k))
+    keys = st.multiselect("Product types", sorted(comp["product_key"].unique(), key=cat), default=[k for k in ["lotion", "wash", "oil", "rash"] if k in set(comp["product_key"])], format_func=cat)
+    show = comp[comp["product_key"].isin(keys)].copy()
+    show["Type"] = show["product_key"].map(cat)
+    show["Product"] = show.apply(lambda r: r["product_name"] if isinstance(r["product_name"], str) and r["product_name"] else name(r["product_key"]), axis=1)
+    show = show[["Type", "brand", "Product", "channel", "size_oz", "price", "Price per oz", "date"]]
+    st.dataframe(show.sort_values(["Type", "Price per oz"]).rename(columns={"brand": "Brand", "channel": "Channel", "size_oz": "Size (oz)", "price": "Price", "date": "Collected"}),
                  width="stretch", hide_index=True,
                  column_config={"Price": st.column_config.NumberColumn(format="$%.2f"), "Price per oz": st.column_config.NumberColumn(format="$%.2f"), "Collected": st.column_config.DateColumn()})
     st.subheader("Free shipping starts at")
@@ -170,7 +173,7 @@ with tab_profit:
 # ---------- Enter prices ----------
 with tab_enter:
     st.subheader("Enter prices collected by hand")
-    st.caption("Once a week: open each store in a private window (no login), check the price, update it here and save. Takes about 10 minutes.")
+    st.caption("Open the store in a private window (no login), check the prices, update them here and save. Amazon and Walmart weekly, Sam's Club and TikTok every 2 weeks, Babylist, Kohl's and Delta Children monthly.")
     hand = [c for c, i in config.CHANNELS.items() if not i["auto"]] + ["Competitor (Amazon)", "Competitor (Walmart.com)"]
     ch = st.selectbox("Store", hand)
     real_ch = ch.replace("Competitor (", "").rstrip(")")
@@ -180,7 +183,7 @@ with tab_enter:
     when = st.date_input("Date checked", dt.date.today())
     st.caption("Change the prices that moved, add rows for new items, then press Save. Leave a price blank if the item wasn't found.")
     new = st.data_editor(edit, num_rows="dynamic", width="stretch", hide_index=True, key=f"ed_{ch}",
-                         column_config={"brand": "Brand", "product_key": st.column_config.SelectboxColumn("Product", options=list(config.PRODUCTS) + ["other"]),
+                         column_config={"brand": "Brand", "product_key": st.column_config.SelectboxColumn("Product", options=sorted(set(config.PRODUCTS) | set(config.CATEGORY)) + ["other"]),
                                         "product_name": "Name as listed", "size_oz": st.column_config.NumberColumn("Size (oz)"),
                                         "price": st.column_config.NumberColumn("Price ($)", format="$%.2f"),
                                         "was_price": st.column_config.NumberColumn("Crossed-out price ($)", format="$%.2f"), "note": "Note"})
