@@ -1,0 +1,194 @@
+{
+ "products": [
+  {
+   "title": "Cuddly Cloud - Baby Lotion",
+   "variants": [
+    {
+     "price": "15.99",
+     "compare_at_price": null,
+     "available": true
+    }
+   ]
+  },
+  {
+   "title": "Head to Toe - Shampoo + Body Wash",
+   "variants": [
+    {
+     "price": "16.99",
+     "compare_at_price": null,
+     "available": true
+    }
+   ]
+  },
+  {
+   "title": "Glow Up - Soothing Baby Oil",
+   "variants": [
+    {
+     "price": "19.99",
+     "compare_at_price": null,
+     "available": false
+    }
+   ]
+  },
+  {
+   "title": "Happy Cheeks - Sprayable Diaper Rash Cream",
+   "variants": [
+    {
+     "price": "14.99",
+     "compare_at_price": null,
+     "available": true
+    }
+   ]
+  },
+  {
+   "title": "Mineral Sunscreen SPF 50 - New Kid on the Block",
+   "variants": [
+    {
+     "price": "17.99",
+     "compare_at_price": null,
+     "available": true
+    }
+   ]
+  },
+  {
+   "title": "Mineral Sunstick SPF 50 - New Kid on the Block",
+   "variants": [
+    {
+     "price": "14.99",
+     "compare_at_price": null,
+     "available": true
+    }
+   ]
+  },
+  {
+   "title": "Baby Care Essentials - Gift Set",
+   "variants": [
+    {
+     "price": "49.99",
+     "compare_at_price": "55.00",
+     "available": true
+    }
+   ]
+  },
+  {
+   "title": "The Sun Care Bundle",
+   "variants": [
+    {
+     "price": "44.99",
+     "compare_at_price": null,
+     "available": true
+    }
+   ]
+  },
+  {
+   "title": "The Bath Time Bundle",
+   "variants": [
+    {
+     "price": "27.00",
+     "compare_at_price": null,
+     "available": true
+    }
+   ]
+  },
+  {
+   "title": "The Sun Set",
+   "variants": [
+    {
+     "price": "26.00",
+     "compare_at_price": null,
+     "available": true
+    }
+   ]
+  },
+  {
+   "title": "The Sun Kit",
+   "variants": [
+    {
+     "price": "41.00",
+     "compare_at_price": null,
+     "available": true
+    }
+   ]
+  },
+  {
+   "title": "The Wash Duo",
+   "variants": [
+    {
+     "price": "27.00",
+     "compare_at_price": null,
+     "available": true
+    }
+   ]
+  },
+  {
+   "title": "The Glow Up Duo",
+   "variants": [
+    {
+     "price": "32.00",
+     "compare_at_price": null,
+     "available": true
+    }
+   ]
+  },
+  {
+   "title": "The Diaper Duo",
+   "variants": [
+    {
+     "price": "24.00",
+     "compare_at_price": null,
+     "available": true
+    }
+   ]
+  },
+  {
+   "title": "The SPF 50 Lotion Duo",
+   "variants": [
+    {
+     "price": "29.00",
+     "compare_at_price": null,
+     "available": true
+    }
+   ]
+  },
+  {
+   "title": "The Sunstick Duo",
+   "variants": [
+    {
+     "price": "24.00",
+     "compare_at_price": null,
+     "available": true
+    }
+   ]
+  },
+  {
+   "title": "The Welcome Home Bundle",
+   "variants": [
+    {
+     "price": "67.99",
+     "compare_at_price": null,
+     "available": true
+    }
+   ]
+  },
+  {
+   "title": "Hooded Baby Bath Towel - Teal Owl (Kids)",
+   "variants": [
+    {
+     "price": "24.99",
+     "compare_at_price": null,
+     "available": true
+    }
+   ]
+  },
+  {
+   "title": "Brand New Night Cream",
+   "variants": [
+    {
+     "price": "22.00",
+     "compare_at_price": null,
+     "available": true
+    }
+   ]
+  }
+ ]
+}
